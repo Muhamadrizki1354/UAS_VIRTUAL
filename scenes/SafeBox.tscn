@@ -1,0 +1,131 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/SafeBox.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Steel"]
+albedo_color = Color(0.18, 0.2, 0.23, 1)
+metallic = 0.75
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_Gold"]
+albedo_color = Color(0.9, 0.72, 0.2, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cash"]
+albedo_color = Color(0.14, 0.62, 0.24, 1)
+roughness = 0.7
+
+[sub_resource type="BoxShape3D" id="Box_SafeCol"]
+size = Vector3(1.4, 1.8, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Back"]
+size = Vector3(1.4, 1.8, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_Side"]
+size = Vector3(0.12, 1.8, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_TopBot"]
+size = Vector3(1.4, 0.12, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Door"]
+size = Vector3(1.3, 1.68, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_Cash"]
+size = Vector3(0.32, 0.18, 0.18)
+
+[sub_resource type="SphereShape3D" id="Sphere_Zone"]
+radius = 2.6
+
+[node name="SafeBox" type="StaticBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Box_SafeCol")
+
+[node name="BodyBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.54)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_Back")
+
+[node name="BodyLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.9, 0)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_Side")
+
+[node name="BodyRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.9, 0)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_Side")
+
+[node name="BodyTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_TopBot")
+
+[node name="BodyBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_TopBot")
+
+[node name="DoorPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.9, 0.56)
+
+[node name="DoorMesh" type="MeshInstance3D" parent="DoorPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0, 0)
+material_override = SubResource("Mat_Steel")
+mesh = SubResource("Mesh_Door")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorPivot"]
+transform = Transform3D(0.18, 0, 0, 0, 0.35, 0, 0, 0, 0.15, 1.05, 0, 0.07)
+material_override = SubResource("Mat_Gold")
+mesh = SubResource("Mesh_Cash")
+
+[node name="MoneyGroup" type="Node3D" parent="."]
+visible = false
+
+[node name="Stack1" type="MeshInstance3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.22, -0.1)
+material_override = SubResource("Mat_Cash")
+mesh = SubResource("Mesh_Cash")
+
+[node name="Stack2" type="MeshInstance3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.22, -0.1)
+material_override = SubResource("Mat_Cash")
+mesh = SubResource("Mesh_Cash")
+
+[node name="Stack3" type="MeshInstance3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.42, -0.1)
+material_override = SubResource("Mat_Cash")
+mesh = SubResource("Mesh_Cash")
+
+[node name="Stack4" type="MeshInstance3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.42, -0.1)
+material_override = SubResource("Mat_Cash")
+mesh = SubResource("Mesh_Cash")
+
+[node name="Stack5" type="MeshInstance3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.62, -0.1)
+material_override = SubResource("Mat_Cash")
+mesh = SubResource("Mesh_Cash")
+
+[node name="Label3D" type="Label3D" parent="MoneyGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.2)
+modulate = Color(0.35, 1, 0.45, 1)
+text = "1 MILIAR
+$1,000,000,000"
+font_size = 36
+
+[node name="SafeLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.1)
+visible = false
+light_color = Color(1, 0.85, 0.3, 1)
+light_energy = 3.5
+omni_range = 4.0
+
+[node name="InteractZone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.6)
+shape = SubResource("Sphere_Zone")

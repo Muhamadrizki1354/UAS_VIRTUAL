@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/Pickup.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/medkit.glb" id="2_med"]
+[ext_resource type="PackedScene" path="res://assets/models/ammo_box.glb" id="3_ammo"]
+[ext_resource type="PackedScene" path="res://assets/models/grenade.glb" id="4_grenade"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pk"]
+radius = 0.9
+
+[node name="Pickup" type="Area3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("SphereShape3D_pk")
+
+[node name="MedkitModel" parent="." instance=ExtResource("2_med")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.15, 0)
+
+[node name="AmmoModel" parent="." instance=ExtResource("3_ammo")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.15, 0)
+visible = false
+
+[node name="GrenadeModel" parent="." instance=ExtResource("4_grenade")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0.3, 0)
+visible = false

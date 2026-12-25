@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/Door.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_DoorWood"]
+albedo_color = Color(0.32, 0.2, 0.12, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Gold"]
+albedo_color = Color(0.92, 0.74, 0.22, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="BoxShape3D" id="Box_Door"]
+size = Vector3(2.2, 3.2, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Door"]
+size = Vector3(2.2, 3.2, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Handle"]
+size = Vector3(0.22, 0.08, 0.22)
+
+[sub_resource type="SphereShape3D" id="Sphere_Zone"]
+radius = 2.5
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0)
+
+[node name="DoorBody" type="StaticBody3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorBody"]
+shape = SubResource("Box_Door")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hinge/DoorBody"]
+material_override = SubResource("Mat_DoorWood")
+mesh = SubResource("Mesh_Door")
+
+[node name="Handle" type="MeshInstance3D" parent="Hinge/DoorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, -0.1, 0)
+material_override = SubResource("Mat_Gold")
+mesh = SubResource("Mesh_Handle")
+
+[node name="InteractZone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("Sphere_Zone")

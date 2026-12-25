@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Grenade.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/grenade.glb" id="2_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gr"]
+radius = 0.12
+
+[node name="Grenade" type="RigidBody3D"]
+mass = 0.5
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_gr")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

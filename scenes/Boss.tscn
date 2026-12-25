@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Boss.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/mafia_boss.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_boss"]
+radius = 0.55
+height = 2.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_GunMetal"]
+albedo_color = Color(0.14, 0.15, 0.18, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_GunWood"]
+albedo_color = Color(0.45, 0.24, 0.1, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_Receiver"]
+size = Vector3(0.08, 0.12, 0.55)
+
+[sub_resource type="BoxMesh" id="Mesh_Barrel"]
+size = Vector3(0.04, 0.04, 0.55)
+
+[sub_resource type="BoxMesh" id="Mesh_Stock"]
+size = Vector3(0.07, 0.14, 0.35)
+
+[sub_resource type="BoxMesh" id="Mesh_Mag"]
+size = Vector3(0.05, 0.26, 0.09)
+
+[node name="Boss" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("CapsuleShape3D_boss")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0, 0, 0)
+
+[node name="AK47" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.55, 0.38)
+
+[node name="Receiver" type="MeshInstance3D" parent="AK47"]
+material_override = SubResource("Mat_GunMetal")
+mesh = SubResource("Mesh_Receiver")
+
+[node name="Barrel" type="MeshInstance3D" parent="AK47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.52)
+material_override = SubResource("Mat_GunMetal")
+mesh = SubResource("Mesh_Barrel")
+
+[node name="Stock" type="MeshInstance3D" parent="AK47"]
+transform = Transform3D(1, 0, 0, 0, 0.9848, -0.1736, 0, 0.1736, 0.9848, 0, -0.04, -0.4)
+material_override = SubResource("Mat_GunWood")
+mesh = SubResource("Mesh_Stock")
+
+[node name="Handguard" type="MeshInstance3D" parent="AK47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.3)
+material_override = SubResource("Mat_GunWood")
+mesh = SubResource("Mesh_Stock")
+
+[node name="Magazine" type="MeshInstance3D" parent="AK47"]
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.342, 0, 0.342, 0.9397, 0, -0.18, 0.1)
+material_override = SubResource("Mat_GunMetal")
+mesh = SubResource("Mesh_Mag")
+
+[node name="MuzzlePoint" type="Marker3D" parent="AK47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.82)
+
+[node name="BossLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(1, 0.22, 0.18, 1)
+light_energy = 3.2
+omni_range = 8.0
+
+[node name="BossTag" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+billboard = 1
+modulate = Color(1, 0.3, 0.25, 1)
+text = "MAFIA BOSS [AK-47]"
+font_size = 42

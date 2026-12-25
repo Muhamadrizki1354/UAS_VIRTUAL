@@ -1,0 +1,139 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu_bg.png" id="2_bg"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BgTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 48
+text = "FEDERAL BREACH"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.84, 0.95, 1)
+theme_override_font_sizes/font_size = 18
+text = "FBI Tactical Infiltration Operation"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="PlayBtn" type="Button" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PLAY MISSION"
+
+[node name="TutorialBtn" type="Button" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "TUTORIAL & CONTROLS"
+
+[node name="ExitBtn" type="Button" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "EXIT"
+
+[node name="TutorialPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="TutorialPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="TutorialPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="TutorialPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "MISSION BRIEF & CONTROLS"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="TutorialPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "OBJECTIVES:
+1. Interrogate 2 Informants [E] to gather intel.
+2. Eliminate Mafia Guards (+50 score) until Score >= 1000.
+3. Defeat the Mafia Boss behind the Boss Gate.
+4. Enter center PlantZone and press [E] to plant C4.
+5. Run outside 18m safe radius and press [X] to detonate!
+
+CONTROLS:
+- WASD / Space: Move & Jump
+- [C]: Crouch / Stealth (Hindari deteksi Bodyguard)
+- Mouse / Left Click: Aim & Fire M4
+- [R]: Reload M4
+- [G]: Throw Grenade (AoE damage)
+- [H]: Use Medkit (+45 HP)
+- [E]: Buka Pintu / Interogasi / Ambil Berkas & Brankas
+- [U]: Pasang Tactical Nuke & Bunker Buster
+- [X]: Detonate Bom (saat di luar rumah >18m)
+- [ESC]: Pause"
+autowrap_mode = 2
+
+[node name="CloseBtn" type="Button" parent="TutorialPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "CLOSE"
+
+[connection signal="pressed" from="CenterContainer/VBox/PlayBtn" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/TutorialBtn" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/ExitBtn" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="TutorialPanel/Margin/VBox/CloseBtn" to="." method="_on_close_tutorial_pressed"]

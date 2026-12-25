@@ -1,0 +1,8 @@
+res://scripts/HUD.gd
+res://scripts/GameManager.gd
+res://scripts/Main.gd
+res://scripts/Player.gd
+res://scenes/Enemy.tscn
+res://scripts/Boss.gd
+res://scripts/Enemy.gd
+res://scripts/ParachuteZone.gd

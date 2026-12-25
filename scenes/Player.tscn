@@ -1,0 +1,134 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/m4_viewmodel.glb" id="2_m4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pl"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Suit"]
+albedo_color = Color(0.12, 0.14, 0.19, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Skin"]
+albedo_color = Color(0.85, 0.68, 0.55, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_Vest"]
+albedo_color = Color(0.18, 0.22, 0.28, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hair"]
+albedo_color = Color(0.1, 0.08, 0.07, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shades"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+metallic = 0.7
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+size = Vector3(0.48, 0.62, 0.28)
+
+[sub_resource type="SphereMesh" id="Mesh_Head"]
+radius = 0.16
+height = 0.32
+
+[sub_resource type="BoxMesh" id="Mesh_Hair"]
+size = Vector3(0.33, 0.12, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_Shades"]
+size = Vector3(0.28, 0.07, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_Leg"]
+size = Vector3(0.18, 0.75, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_Arm"]
+size = Vector3(0.14, 0.52, 0.14)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_pl")
+
+[node name="AgentBody" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, 0)
+material_override = SubResource("Mat_Vest")
+mesh = SubResource("Mesh_Torso")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
+material_override = SubResource("Mat_Skin")
+mesh = SubResource("Mesh_Head")
+
+[node name="Hair" type="MeshInstance3D" parent="AgentBody/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.02)
+material_override = SubResource("Mat_Hair")
+mesh = SubResource("Mesh_Hair")
+
+[node name="Sunglasses" type="MeshInstance3D" parent="AgentBody/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.14)
+material_override = SubResource("Mat_Shades")
+mesh = SubResource("Mesh_Shades")
+
+[node name="LegLPivot" type="Node3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.75, 0)
+
+[node name="LegL" type="MeshInstance3D" parent="AgentBody/LegLPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, 0)
+material_override = SubResource("Mat_Suit")
+mesh = SubResource("Mesh_Leg")
+
+[node name="LegRPivot" type="Node3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.75, 0)
+
+[node name="LegR" type="MeshInstance3D" parent="AgentBody/LegRPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37, 0)
+material_override = SubResource("Mat_Suit")
+mesh = SubResource("Mesh_Leg")
+
+[node name="ArmLPivot" type="Node3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.32, 0)
+
+[node name="ArmL" type="MeshInstance3D" parent="AgentBody/ArmLPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, -0.18, -0.16)
+material_override = SubResource("Mat_Suit")
+mesh = SubResource("Mesh_Arm")
+
+[node name="ArmRPivot" type="Node3D" parent="AgentBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.32, 0)
+
+[node name="ArmR" type="MeshInstance3D" parent="AgentBody/ArmRPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.766, 0.6428, 0, -0.6428, 0.766, 0, -0.18, -0.16)
+material_override = SubResource("Mat_Suit")
+mesh = SubResource("Mesh_Arm")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.18, 0)
+spring_length = 2.8
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="Head/SpringArm3D"]
+current = true
+fov = 75.0
+
+[node name="HitRay" type="RayCast3D" parent="Head/SpringArm3D/Camera3D"]
+target_position = Vector3(0, 0, -100)
+collide_with_areas = false
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.25, -0.75)
+light_color = Color(1, 0.72, 0.3, 1)
+light_energy = 0.0
+omni_range = 5.0
+
+[node name="M4Viewmodel" parent="Head" instance=ExtResource("2_m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, -0.32, -0.35)

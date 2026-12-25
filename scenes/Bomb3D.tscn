@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/Bomb3D.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/bomb_c4.glb" id="2_model"]
+
+[node name="Bomb3D" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)
+
+[node name="LedLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.32, 0.06)
+light_color = Color(1, 0.12, 0.12, 1)
+light_energy = 4.5
+omni_range = 6.0
+
+[node name="BeepTimer" type="Timer" parent="."]
+wait_time = 0.65
+autostart = true
